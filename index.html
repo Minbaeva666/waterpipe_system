@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Visualisierung Drehbogen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="toolbar">
+    <label class="range">Position des Bogens:
+      <input id="pipeRange" type="range" min="0" max="100" value="0">
+    </label>
+    <button id="pourLeft">Von links einfüllen</button>
+  </div>
+
+  <div class="layout">
+    <div class="visual">
+      <canvas id="cv" width="1024" height="420" title="Linksklick: Wasser hinzufügen"></canvas>
+<div class="hint">
+  <div class="hint-title">Kurzanleitung</div>
+  <ul class="hint-list">
+    <li>Linke Maustaste auf der Zeichenfläche gedrückt halten, um Wasser hinzuzufügen.</li>
+    <li>„Von links einfüllen“ gedrückt halten, um links kontinuierlich zu füllen.</li>
+    <li>Regler „Position des Bogens“ verschiebt den höchsten Punkt (Grebenscheitel).</li>
+
+  </ul>
+</div>
+
+      <img id="pipeFrame" alt="Rohrrahmen"
+           style="max-width:100%;display:block;margin-top:8px;image-rendering:crisp-edges;">
+    </div>
+
+    <!-- Spalte 2: Formular -->
+    <div class="left">
+      <form class="sidebar" id="params">
+        <fieldset>
+          <legend>Oberer Kanal</legend>
+          <div class="form">
+            <div class="field">
+              <label for="laenge">Kanallänge (m)</label>
+              <input id="laenge" name="laenge" type="number" min="100" max="10000" step="1" required>
+            </div>
+            <div class="field">
+              <label for="dn">DN Kanal (mm)</label>
+              <input id="dn" name="dn" type="number" min="200" max="2000" step="1" required>
+            </div>
+            <div class="field">
+              <label for="profil">Kanalprofil</label>
+              <select id="profil" name="profil" required>
+                <option value="" disabled selected>Bitte wählen…</option>
+                <option value="rund">Rundprofil</option>
+                <option value="ei">Eiprofil</option>
+                <option value="maul">Maulprofil</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="alpha">Winkel ϑ (°)</label>
+              <input id="alpha" name="alpha" type="number" min="0" max="6" step="0.1">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Drehbogen</legend>
+          <div class="form">
+            <div class="field">
+              <label for="durchmesser">Durchmesser (mm)</label>
+              <input id="durchmesser" name="durchmesser" type="number" min="200" max="800" required>
+            </div>
+            <div class="field">
+              <label for="winkel">Stellungswinkel (°)</label>
+              <input id="winkel" name="winkel" type="number" min="0" max="90" step="0.1" required>
+            </div>
+          </div>
+        </fieldset>
+        <!-- <button type="submit">Berechnen</button> -->
+      </form>
+    </div>
+
+    <!-- Spalte 3: Ergebnisse -->
+    <section id="results" class="results">
+      <h3>Ergebnisausgabe</h3>
+      <div><strong>Kanalprofil</strong><div id="res-profil">—</div></div>
+      <div><strong>Radius r (m)</strong><div id="res-r">—</div></div>
+      <div><strong>Fläche A (m²)</strong><div id="res-A">—</div></div>
+      <div><strong>Länge L (m)</strong><div id="res-L">—</div></div>
+      <div><strong class="res-accent">Volumen V (m³)</strong><div id="res-V"></div></div>
+      <div><strong class="res-accent">H (Profilhöhe, m)</strong><div id="res-H">—</div></div>
+      <div><strong class="res-accent">h (Wasserstand, m)</strong><div id="res-h">—</div></div>
+      <div><strong>A Drehbogen (m²)</strong><div id="res-Abogen">—</div></div>
+      <div class="res-wide res-status"><strong>Status</strong><div id="res-status">—</div></div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/app/main.js"></script>
+</body>
+</html>
